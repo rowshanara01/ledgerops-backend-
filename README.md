@@ -116,7 +116,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 ---
 
-## 6. Local Run and Free Cloud Deployment (Koyeb / Render + Neon Postgres)
+####  6. Local Run and Free Cloud Deployment (Koyeb / Render + Neon Postgres)
 
 ### Run and Test Locally
 
