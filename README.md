@@ -45,7 +45,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 | ****`dotenv`** | `^17.2.3` | Loads `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE` and `SEED_DEMO_DATA` from `.env`. |
 | ****`node:sqlite` (built-in)** | Node 22+ | Local development and in-memory (`:memory:`) integration tests with no external server. |
 | ****`node:crypto` (built-in)** | Node 22+ | 16-byte random salt + `scryptSync` password hashing, `timingSafeEqual`, and HMAC-SHA256 access/refresh token signing. |
-| **`vitest`, `tsx`, `typescript`, `@types/*`** | Dev | Automated integration/security tests (`npm test`), the dev server (`tsx`) and strict type checking (`tsc --noEmit`). |
+| ****`vitest`, `tsx`, `typescript`, `@types/*`** | Dev | Automated integration/security tests (`npm test`), the dev server (`tsx`) and strict type checking (`tsc --noEmit`). |
 
 ---
 
