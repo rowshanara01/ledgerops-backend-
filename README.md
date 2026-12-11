@@ -76,7 +76,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 #### 4. Database Schema and REST API Endpoints
 
-### 4.1 Relational Database Schema (Multi-Workspace Scoped)
+#### 4.1 Relational Database Schema (Multi-Workspace Scoped)
 
 - `workspaces` (`id`, `name`, `created_at`)
 - `users` (`id`, `workspace_id`, `name`, `email UNIQUE`, `password_hash`, `role` [`admin` | `staff`])
