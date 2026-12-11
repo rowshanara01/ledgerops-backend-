@@ -128,9 +128,9 @@ npm run lint    # tsc --noEmit
 npm run dev     # http://localhost:8000
 ```
 
-### Free Persistent Cloud Deployment (data survives server restarts)
+#### Free Persistent Cloud Deployment (data survives server restarts)
 
-1. **Create a remote PostgreSQL database:** Open a free database on [Neon.tech](https://neon.tech) or Koyeb Postgres and copy the `DATABASE_URL`.
+1. **** Create a remote PostgreSQL database:** Open a free database on [Neon.tech](https://neon.tech) or Koyeb Postgres and copy the `DATABASE_URL`.
 2. **Deploy the backend (Render or Koyeb):**
    - Push this `backend` folder to a separate GitHub repository.
    - **Render:** Use `render.yaml`, or a Node Web Service (`Build: npm install --omit=dev`, `Start: npm start`).
