@@ -9,7 +9,7 @@
 |  **Live API (Backend)** | [https://your-api.onrender.com](https://your-api.onrender.com) |
 |  **Health Check** | [https://your-api.onrender.com/api/health](https://your-api.onrender.com/api/health) |
 |  **Live App (Frontend)** | [https://your-app.vercel.app](https://your-app.vercel.app) |
-| 💻 **Source Code** | [https://github.com/your-username/ledgerops-backend](https://github.com/your-username/ledgerops-backend) |
+|  **Source Code** | [https://github.com/your-username/ledgerops-backend](https://github.com/your-username/ledgerops-backend) |
 
 > Replace the links above with your real URLs after deployment. On a free plan (Render / Koyeb) the server may sleep when idle, so the first request can take a few seconds. Your data is safe because it is stored in PostgreSQL through `DATABASE_URL`.
 
