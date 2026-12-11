@@ -57,7 +57,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 - **** Pros:** Node.js 22 can run `.ts` natively, type safety reduces bugs, and the code is easier to maintain.
 - **** Cons:** To keep external JSON input safe, `Zod` runtime validation must be written in addition to compile-time types.
 
-### 3.2 Backend Framework: **Express.js**
+#### 3.2 Backend Framework: **Express.js**
 
 - **** Why it is used:** It is lightweight, fast and fully transparent, so the custom layered architecture (`app.ts` + `auth.ts` + `ledgerService.ts` + `db.ts`) and the security               middleware could be controlled without unnecessary abstraction.
 - **** Pros:** Low memory usage (ideal for free-tier cloud), flexible middleware and fast response times.
