@@ -23,7 +23,7 @@
 
 #### 1. Problem Understanding
 
-### What problem does it solve, and for whom?
+#### What problem does it solve, and for whom?
 
 For small and medium businesses, wholesale shops and B2B distributors, inventory and credit ledger backends usually carry three major technical risks:
 
