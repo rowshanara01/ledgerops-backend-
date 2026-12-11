@@ -65,8 +65,8 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 #### .3 Database: **Dual PostgreSQL (`pg`) + SQLite (`node:sqlite`)**
 
-- **Why it is used:** An inventory and credit ledger needs **ACID transactions**, **row locking** and **foreign key / CHECK constraints**. To keep data even when free cloud services restart or sleep, production uses **PostgreSQL (`DATABASE_URL`)**, while local development and tests use zero-config **SQLite**.
-- **Pros:**
+- **** hy it is used:** An inventory and credit ledger needs **ACID transactions**, **row locking** and **foreign key / CHECK constraints**. To keep data even when free cloud services             restart or sleep, production uses **PostgreSQL (`DATABASE_URL`)**, while local development and tests use zero-config **SQLite**.
+- **** Pros:**
   1. With `DATABASE_URL` set, no data is lost on server restart or redeploy.
   2. `FOR UPDATE` in PostgreSQL and a `BEGIN IMMEDIATE` mutex in SQLite fully prevent concurrent overselling.
   3. `npm test` runs in memory in a few seconds with no separate database.
