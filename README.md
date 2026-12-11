@@ -2,7 +2,7 @@
 
 **LedgerOps Backend** is a production-grade REST API server built with **Node.js 22 + Express + TypeScript**. It is ready to be deployed separately on **Koyeb, Render or Railway**, and works with both a free remote **PostgreSQL (`DATABASE_URL`)** database and a local **SQLite (`node:sqlite`)** database.
 
-## 🔗 Live Demo
+##  Live Demo
 
 | | Link |
 | :--- | :--- |
