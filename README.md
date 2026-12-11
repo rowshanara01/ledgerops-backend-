@@ -87,7 +87,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 - `payments` (`id`, `workspace_id`, `customer_id`, `order_id`, `amount`, `payment_method`, `note`, `recorded_by`)
 - `audit_logs` (`id`, `workspace_id`, `actor`, `action`, `entity_type`, `entity_label`, `details`, `created_at`)
 
-### 4.2 REST API Endpoints and RBAC Policy
+#### 4.2 REST API Endpoints and RBAC Policy
 
 | Method and Route | Access Policy | Purpose |
 | :--- | :--- | :--- |
