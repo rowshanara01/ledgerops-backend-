@@ -1,6 +1,6 @@
 #### LedgerOps Backend API — Multi-Tenant Inventory, Order & Credit Ledger
 
-**LedgerOps Backend** is a production-grade REST API server built with **Node.js 22 + Express + TypeScript**. It is ready to be deployed separately on **Koyeb, Render or Railway**, and works with both a free remote **PostgreSQL (`DATABASE_URL`)** database and a local **SQLite (`node:sqlite`)** database.
+**** LedgerOps Backend** is a production-grade REST API server built with **Node.js 22 + Express + TypeScript**. It is ready to be deployed separately on **Koyeb, Render or Railway**,        and works with both a free remote **PostgreSQL (`DATABASE_URL`)** database and a local **SQLite (`node:sqlite`)** database.
 
 ##  Live Demo
 
@@ -53,7 +53,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 ### 3.1 Programming Language: **TypeScript (Node.js v22)**
 
-- **Why it is used:** The shared `src/shared/schemas.ts` model keeps API input, output and the database service type-safe. In particular, `workspaceId` is a required parameter in every service function, so a missed isolation check is caught at compile time.
+- **Why it is used:** The shared `src/shared/schemas.ts` model keeps API input, output and the database service type-safe. In particular, `workspaceId` is a required parameter in every      service function, so a missed isolation check is caught at compile time.
 - **Pros:** Node.js 22 can run `.ts` natively, type safety reduces bugs, and the code is easier to maintain.
 - **Cons:** To keep external JSON input safe, `Zod` runtime validation must be written in addition to compile-time types.
 
