@@ -39,7 +39,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 | Package / Module | Version | Purpose |
 | :--- | :--- | :--- |
-| **`express`** | `^4.21.2` | REST API routing, sliding-window rate limiter, CORS allow-list, cookie/CSRF middleware and a centralized error handler. |
+| ****`express`** | `^4.21.2` | REST API routing, sliding-window rate limiter, CORS allow-list, cookie/CSRF middleware and a centralized error handler. |
 | **`pg`** | `^8.13.1` | Remote **PostgreSQL** connection pool in production (Neon / Koyeb Postgres / Render / Supabase), parameterized queries and `FOR UPDATE` transactions. |
 | **`zod`** | `^4.6.7` | Runtime validation of every API request body and safe `400 VALIDATION_ERROR` responses. |
 | **`dotenv`** | `^17.2.3` | Loads `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE` and `SEED_DEMO_DATA` from `.env`. |
