@@ -60,7 +60,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 ### 3.2 Backend Framework: **Express.js**
 
 - **** Why it is used:** It is lightweight, fast and fully transparent, so the custom layered architecture (`app.ts` + `auth.ts` + `ledgerService.ts` + `db.ts`) and the security               middleware could be controlled without unnecessary abstraction.
-- **Pros:** Low memory usage (ideal for free-tier cloud), flexible middleware and fast response times.
+- **** Pros:** Low memory usage (ideal for free-tier cloud), flexible middleware and fast response times.
 - **Cons:** No built-in schema validation or DI container, so `Zod` and a centralized error boundary were added.
 
 ### 3.3 Database: **Dual PostgreSQL (`pg`) + SQLite (`node:sqlite`)**
