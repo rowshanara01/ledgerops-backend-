@@ -31,7 +31,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 2. **** Inconsistent accounts and client-side manipulation:** Prices changed in the browser before sending, or invoices and a customer's total due not matching after partial payments.
 3. **** Data leaks across accounts:** When many people open accounts in the same system, one person could see another's product prices, customer list and sales figures.
 
-**LedgerOps Backend** solves all of these with atomic database transactions, server-authoritative calculations, FIFO payment settlement, and strict **multi-workspace isolation (`workspace_id`)**.
+**** LedgerOps Backend** solves all of these with atomic database transactions, server-authoritative calculations, FIFO payment settlement, and strict **multi-workspace isolation (`workspace_id`)**.
 
 ---
 
