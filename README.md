@@ -63,7 +63,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 - **** Pros:** Low memory usage (ideal for free-tier cloud), flexible middleware and fast response times.
 - **** Cons:** No built-in schema validation or DI container, so `Zod` and a centralized error boundary were added.
 
-### 3.3 Database: **Dual PostgreSQL (`pg`) + SQLite (`node:sqlite`)**
+#### .3 Database: **Dual PostgreSQL (`pg`) + SQLite (`node:sqlite`)**
 
 - **Why it is used:** An inventory and credit ledger needs **ACID transactions**, **row locking** and **foreign key / CHECK constraints**. To keep data even when free cloud services restart or sleep, production uses **PostgreSQL (`DATABASE_URL`)**, while local development and tests use zero-config **SQLite**.
 - **Pros:**
