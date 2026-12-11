@@ -42,7 +42,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 | ****`express`** | `^4.21.2` | REST API routing, sliding-window rate limiter, CORS allow-list, cookie/CSRF middleware and a centralized error handler. |
 | ****`pg`** | `^8.13.1` | Remote **PostgreSQL** connection pool in production (Neon / Koyeb Postgres / Render / Supabase), parameterized queries and `FOR UPDATE` transactions. |
 | ****`zod`** | `^4.6.7` | Runtime validation of every API request body and safe `400 VALIDATION_ERROR` responses. |
-| **`dotenv`** | `^17.2.3` | Loads `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE` and `SEED_DEMO_DATA` from `.env`. |
+| ****`dotenv`** | `^17.2.3` | Loads `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE` and `SEED_DEMO_DATA` from `.env`. |
 | **`node:sqlite` (built-in)** | Node 22+ | Local development and in-memory (`:memory:`) integration tests with no external server. |
 | **`node:crypto` (built-in)** | Node 22+ | 16-byte random salt + `scryptSync` password hashing, `timingSafeEqual`, and HMAC-SHA256 access/refresh token signing. |
 | **`vitest`, `tsx`, `typescript`, `@types/*`** | Dev | Automated integration/security tests (`npm test`), the dev server (`tsx`) and strict type checking (`tsc --noEmit`). |
