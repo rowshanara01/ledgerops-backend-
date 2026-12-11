@@ -74,7 +74,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 ---
 
-## 4. Database Schema and REST API Endpoints
+#### 4. Database Schema and REST API Endpoints
 
 ### 4.1 Relational Database Schema (Multi-Workspace Scoped)
 
