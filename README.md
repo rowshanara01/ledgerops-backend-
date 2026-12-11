@@ -1,131 +1,166 @@
 # LedgerOps Backend API — Multi-Tenant Inventory, Order & Credit Ledger
 
-**LedgerOps Backend** হলো **Node.js 22 + Express + TypeScript** দিয়ে তৈরি একটি প্রোডাকশন-গ্রেড REST API সার্ভার। এটি আলাদাভাবে **Koyeb, Render বা Railway**-তে ডিপ্লয় করার জন্য প্রস্তুত এবং ফ্রি রিমোট **PostgreSQL (`DATABASE_URL`)** অথবা লোকাল **SQLite (`node:sqlite`)**—উভয় ডাটাবেজের সাথেই কাজ করে।
+**LedgerOps Backend** is a production-grade REST API server built with **Node.js 22 + Express + TypeScript**. It is ready to be deployed separately on **Koyeb, Render or Railway**, and works with both a free remote **PostgreSQL (`DATABASE_URL`)** database and a local **SQLite (`node:sqlite`)** database.
+
+## 🔗 Live Demo
+
+| | Link |
+| :--- | :--- |
+| ⚙️ **Live API (Backend)** | [https://your-api.onrender.com](https://your-api.onrender.com) |
+| ❤️ **Health Check** | [https://your-api.onrender.com/api/health](https://your-api.onrender.com/api/health) |
+| 🌐 **Live App (Frontend)** | [https://your-app.vercel.app](https://your-app.vercel.app) |
+| 💻 **Source Code** | [https://github.com/your-username/ledgerops-backend](https://github.com/your-username/ledgerops-backend) |
+
+> Replace the links above with your real URLs after deployment. On a free plan (Render / Koyeb) the server may sleep when idle, so the first request can take a few seconds. Your data is safe because it is stored in PostgreSQL through `DATABASE_URL`.
+
+[![API Status](https://img.shields.io/badge/API-Live-brightgreen)](https://your-api.onrender.com/api/health)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-supported-4169E1?logo=postgresql&logoColor=white)
 
 ---
 
-## ১. সমস্যা ও সমাধান (Problem Understanding)
+## 1. Problem Understanding
 
-### কোন সমস্যার সমাধান করছে এবং কাদের জন্য?
-ছোট ও মাঝারি ব্যবসা, পাইকারি দোকান ও B2B ডিস্ট্রিবিউটরদের জন্য ইনভেন্টরি ও বাকির (Credit Ledger) ব্যাকএন্ডে সাধারণত ৩টি বড় প্রযুক্তিগত ঝুঁকি থাকে:
-1. **Race Condition ও Overselling:** একই সময়ে একাধিক অর্ডার এলে স্টক কমে নেগেটিভ হয়ে যাওয়া।
-2. **হিসাবের অসঙ্গতি ও ক্লায়েন্ট-সাইড ম্যানিপুলেশন:** ব্রাউজার থেকে প্রাইস পরিবর্তন করে পাঠানো বা আংশিক পেমেন্টে ইনভয়েস ও ক্রেতার মোট বকেয়া না মেলা।
-3. **তথ্য ফাঁস (Cross-Account Leak):** একাধিক ব্যক্তি সিস্টেমে অ্যাকাউন্ট খুললে একজনের পণ্যের দাম, ক্রেতার তালিকা ও বিক্রির হিসাব অন্যজন দেখে ফেলা।
+### What problem does it solve, and for whom?
 
-**LedgerOps Backend** অ্যাটমিক ডেটাবেস ট্রানজেকশন, সার্ভার-অথোরিটেটিভ ক্যালকুলেশন, FIFO পেমেন্ট সেটেলমেন্ট এবং স্ট্রিক্ট **Multi-Workspace Isolation (`workspace_id`)**-এর মাধ্যমে এই সবগুলো সমস্যার সমাধান করে।
+For small and medium businesses, wholesale shops and B2B distributors, inventory and credit ledger backends usually carry three major technical risks:
+
+1. **Race conditions and overselling:** When several orders arrive at the same time, stock can drop below zero.
+2. **Inconsistent accounts and client-side manipulation:** Prices changed in the browser before sending, or invoices and a customer's total due not matching after partial payments.
+3. **Data leaks across accounts:** When many people open accounts in the same system, one person could see another's product prices, customer list and sales figures.
+
+**LedgerOps Backend** solves all of these with atomic database transactions, server-authoritative calculations, FIFO payment settlement, and strict **multi-workspace isolation (`workspace_id`)**.
 
 ---
 
-## ২. প্রজেক্ট তৈরি করতে কী কী প্যাকেজ/মডিউল ইনস্টল করা হয়েছে এবং কোনটি কোন কাজের জন্য?
+## 2. Packages and Modules Installed, and What Each One Is For
 
-| প্যাকেজ / মডিউল | ভার্সন | কোন কাজের জন্য ইনস্টল/ব্যবহার করা হয়েছে |
+| Package / Module | Version | Purpose |
 | :--- | :--- | :--- |
-| **`express`** | `^4.21.2` | REST API রাউটিং, স্লাইডিং-উইন্ডো রেট লিমিটার, CORS অ্যালো-লিস্ট, কুকি/CSRF মিডলওয়্যার এবং সেন্ট্রালাইজড এরর হ্যান্ডলারের জন্য। |
-| **`pg`** | `^8.13.1` | প্রোডাকশনে রিমোট **PostgreSQL** (Neon / Koyeb Postgres / Render / Supabase) কানেকশন পুল, প্যারামিটারাইজড কোয়েরি এবং `FOR UPDATE` ট্রানজেকশনের জন্য। |
-| **`zod`** | `^4.6.7` | প্রতিটি API রিকোয়েস্ট বডি রানটাইমে ভ্যালিডেশন ও নিরাপদ `400 VALIDATION_ERROR` রেসপন্স দেওয়ার জন্য। |
-| **`dotenv`** | `^17.2.3` | `.env` থেকে `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE`, `SEED_DEMO_DATA` লোড করার জন্য। |
-| **`node:sqlite` (Built-in)** | Node 22+ | কোনো এক্সটার্নাল সার্ভার ছাড়াই লোকাল ডেভেলপমেন্ট ও ইন-মেমোরি (`:memory:`) ইন্টিগ্রেশন টেস্ট চালানোর জন্য। |
-| **`node:crypto` (Built-in)** | Node 22+ | ১৬-বাইট র‍্যান্ডম সল্ট + `scryptSync` পাসওয়ার্ড হ্যাশিং, `timingSafeEqual` এবং HMAC-SHA256 অ্যাক্সেস/রিফ্রেশ টোকেন সাইনিংয়ের জন্য। |
-| **`vitest`, `tsx`, `typescript`, `@types/*`** | Dev | অটোমেটেড ইন্টিগ্রেশন/সিকিউরিটি টেস্ট (`npm test`), ডেভ সার্ভার (`tsx`) এবং স্ট্রিক্ট টাইপ-চেকিং (`tsc --noEmit`)। |
+| **`express`** | `^4.21.2` | REST API routing, sliding-window rate limiter, CORS allow-list, cookie/CSRF middleware and a centralized error handler. |
+| **`pg`** | `^8.13.1` | Remote **PostgreSQL** connection pool in production (Neon / Koyeb Postgres / Render / Supabase), parameterized queries and `FOR UPDATE` transactions. |
+| **`zod`** | `^4.6.7` | Runtime validation of every API request body and safe `400 VALIDATION_ERROR` responses. |
+| **`dotenv`** | `^17.2.3` | Loads `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE` and `SEED_DEMO_DATA` from `.env`. |
+| **`node:sqlite` (built-in)** | Node 22+ | Local development and in-memory (`:memory:`) integration tests with no external server. |
+| **`node:crypto` (built-in)** | Node 22+ | 16-byte random salt + `scryptSync` password hashing, `timingSafeEqual`, and HMAC-SHA256 access/refresh token signing. |
+| **`vitest`, `tsx`, `typescript`, `@types/*`** | Dev | Automated integration/security tests (`npm test`), the dev server (`tsx`) and strict type checking (`tsc --noEmit`). |
 
 ---
 
-## ৩. কোন ল্যাঙ্গুয়েজ, ফ্রেমওয়ার্ক ও ডাটাবেস ব্যবহার করা হয়েছে এবং কেন? (সুবিধা ও অসুবিধা)
+## 3. Languages, Frameworks and Databases Used, and Why (Pros and Cons)
 
-### ৩.১ প্রোগ্রামিং ল্যাঙ্গুয়েজ: **TypeScript (Node.js v22)**
-* **কেন ব্যবহার করা হয়েছে:** শেয়ার্ড `src/shared/schemas.ts` মডেলের মাধ্যমে API ইনপুট, আউটপুট এবং ডেটাবেস সার্ভিসের মধ্যে টাইপ-সেফটি নিশ্চিত করার জন্য; বিশেষ করে প্রতিটি সার্ভিস ফাংশনে `workspaceId` বাধ্যতামূলক প্যারামিটার হওয়ায় কম্পাইল-টাইমেই আইসোলেশন মিস হওয়া ধরা পড়ে।
-* **সুবিধা (Pros):** Node.js 22 নেটিভভাবে `.ts` চালাতে পারে, টাইপ-সেফটি বাগ কমায় এবং কোড মেইনটেন করা সহজ।
-* **অসুবিধা (Cons):** এক্সটার্নাল JSON ইনপুট নিরাপদ রাখতে কম্পাইল-টাইম টাইপের পাশাপাশি `Zod` রানটাইম ভ্যালিডেশন লিখতে হয়।
+### 3.1 Programming Language: **TypeScript (Node.js v22)**
 
-### ৩.২ ব্যাকএন্ড ফ্রেমওয়ার্ক: **Express.js**
-* **কেন ব্যবহার করা হয়েছে:** লাইটওয়েট, দ্রুত এবং সম্পূর্ণ স্বচ্ছ হওয়ায় আমরা নিজস্ব লেয়ার্ড আর্কিটেকচার (`app.ts` + `auth.ts` + `ledgerService.ts` + `db.ts`) ও সিকিউরিটি মিডলওয়্যারগুলো কোনো অপ্রয়োজনীয় অ্যাবস্ট্রাকশন ছাড়াই নিয়ন্ত্রণ করতে পেরেছি।
-* **সুবিধা (Pros):** কম মেমোরি খরচ (ফ্রি-টিয়ার ক্লাউডে আদর্শ), ফ্লেক্সিবল মিডলওয়্যার এবং দ্রুত রেসপন্স টাইম।
-* **অসুবিধা (Cons):** বিল্ট-ইন স্কিমা ভ্যালিডেশন বা DI কন্টেইনার নেই; তাই `Zod` ও সেন্ট্রালাইজড এরর বাউন্ডারি যুক্ত করা হয়েছে।
+- **Why it is used:** The shared `src/shared/schemas.ts` model keeps API input, output and the database service type-safe. In particular, `workspaceId` is a required parameter in every service function, so a missed isolation check is caught at compile time.
+- **Pros:** Node.js 22 can run `.ts` natively, type safety reduces bugs, and the code is easier to maintain.
+- **Cons:** To keep external JSON input safe, `Zod` runtime validation must be written in addition to compile-time types.
 
-### ৩.৩ ডাটাবেস: **Dual PostgreSQL (`pg`) + SQLite (`node:sqlite`)**
-* **কেন ব্যবহার করা হয়েছে:** ইনভেন্টরি ও ক্রেডিট লেজারে **ACID Transaction**, **Row Locking**, এবং **Foreign Key / CHECK Constraints** অপরিহার্য। ফ্রি ক্লাউড (Koyeb/Render) রিস্টার্ট বা স্লিপ হলেও ডেটা ধরে রাখতে প্রোডাকশনে **PostgreSQL (`DATABASE_URL`)** এবং লোকাল ডেভ ও টেস্টে জিরো-কনফিগ **SQLite** ব্যবহার করা হয়েছে।
-* **সুবিধা (Pros):**
-  1. `DATABASE_URL` দিলে সার্ভার রিস্টার্ট বা রিডিপ্লয়ে কোনো ডেটা হারায় না।
-  2. PostgreSQL-এ `FOR UPDATE` এবং SQLite-এ `BEGIN IMMEDIATE` মিউটেক্স দিয়ে কনকারেন্ট ওভারসেলিং শতভাগ প্রতিরোধ হয়।
-  3. আলাদা ডাটাবেস ছাড়াই `npm test` ইন-মেমোরিতে কয়েক সেকেন্ডে রান করা যায়।
-* **অসুবিধা (Cons):** কাঁচা SQL অ্যাডাপ্টার হওয়ায় SQLite ও PostgreSQL—দুই ডায়ালেক্টের সিনট্যাক্স (`?` বনাম `$1`, `RETURNING id`) সামঞ্জস্য রেখে কোড লিখতে হয়।
+### 3.2 Backend Framework: **Express.js**
+
+- **Why it is used:** It is lightweight, fast and fully transparent, so the custom layered architecture (`app.ts` + `auth.ts` + `ledgerService.ts` + `db.ts`) and the security middleware could be controlled without unnecessary abstraction.
+- **Pros:** Low memory usage (ideal for free-tier cloud), flexible middleware and fast response times.
+- **Cons:** No built-in schema validation or DI container, so `Zod` and a centralized error boundary were added.
+
+### 3.3 Database: **Dual PostgreSQL (`pg`) + SQLite (`node:sqlite`)**
+
+- **Why it is used:** An inventory and credit ledger needs **ACID transactions**, **row locking** and **foreign key / CHECK constraints**. To keep data even when free cloud services restart or sleep, production uses **PostgreSQL (`DATABASE_URL`)**, while local development and tests use zero-config **SQLite**.
+- **Pros:**
+  1. With `DATABASE_URL` set, no data is lost on server restart or redeploy.
+  2. `FOR UPDATE` in PostgreSQL and a `BEGIN IMMEDIATE` mutex in SQLite fully prevent concurrent overselling.
+  3. `npm test` runs in memory in a few seconds with no separate database.
+- **Cons:** Because it uses a raw SQL adapter, code must stay compatible with both dialects (`?` vs `$1`, `RETURNING id`).
 
 ---
 
-## ৪. ডাটাবেজ স্কিমা ও REST API এন্ডপয়েন্ট
+## 4. Database Schema and REST API Endpoints
 
-### ৪.১ রিলেশনাল ডাটাবেজ স্কিমা (Multi-Workspace Scoped)
-* `workspaces` (`id`, `name`, `created_at`)
-* `users` (`id`, `workspace_id`, `name`, `email UNIQUE`, `password_hash`, `role` [`admin` | `staff`])
-* `products` (`id`, `workspace_id`, `sku`, `name`, `category`, `unit_price`, `cost_price`, `stock >= 0`, `reorder_level`, `UNIQUE(workspace_id, sku)`)
-* `customers` (`id`, `workspace_id`, `name`, `phone`, `company`, `credit_limit`, `total_due >= 0`, `total_spent`)
-* `orders` (`id`, `workspace_id`, `invoice_number`, `customer_id`, `subtotal`, `discount_amount`, `total_amount`, `paid_amount`, `due_amount`, `payment_status`, `UNIQUE(workspace_id, invoice_number)`)
-* `order_items` (`id`, `order_id`, `product_id`, `sku`, `product_name`, `quantity`, `unit_price`, `line_total`)
-* `payments` (`id`, `workspace_id`, `customer_id`, `order_id`, `amount`, `payment_method`, `note`, `recorded_by`)
-* `audit_logs` (`id`, `workspace_id`, `actor`, `action`, `entity_type`, `entity_label`, `details`, `created_at`)
+### 4.1 Relational Database Schema (Multi-Workspace Scoped)
 
-### ৪.২ REST API এন্ডপয়েন্ট ও RBAC নীতিমালা
+- `workspaces` (`id`, `name`, `created_at`)
+- `users` (`id`, `workspace_id`, `name`, `email UNIQUE`, `password_hash`, `role` [`admin` | `staff`])
+- `products` (`id`, `workspace_id`, `sku`, `name`, `category`, `unit_price`, `cost_price`, `stock >= 0`, `reorder_level`, `UNIQUE(workspace_id, sku)`)
+- `customers` (`id`, `workspace_id`, `name`, `phone`, `company`, `credit_limit`, `total_due >= 0`, `total_spent`)
+- `orders` (`id`, `workspace_id`, `invoice_number`, `customer_id`, `subtotal`, `discount_amount`, `total_amount`, `paid_amount`, `due_amount`, `payment_status`, `UNIQUE(workspace_id, invoice_number)`)
+- `order_items` (`id`, `order_id`, `product_id`, `sku`, `product_name`, `quantity`, `unit_price`, `line_total`)
+- `payments` (`id`, `workspace_id`, `customer_id`, `order_id`, `amount`, `payment_method`, `note`, `recorded_by`)
+- `audit_logs` (`id`, `workspace_id`, `actor`, `action`, `entity_type`, `entity_label`, `details`, `created_at`)
 
-| মেথড ও রুট | অ্যাক্সেস নীতি | কাজ |
+### 4.2 REST API Endpoints and RBAC Policy
+
+| Method and Route | Access Policy | Purpose |
 | :--- | :--- | :--- |
-| `GET /` & `GET /api/health` | Public | সার্ভার স্ট্যাটাস ও সক্রিয় ডাটাবেজ ডায়ালেক্ট (`postgres` / `sqlite`)। |
-| `GET /api/auth/status` | Public | প্রথম অ্যাডমিন বুটস্ট্র্যাপ প্রয়োজন কি না যাচাই। |
-| `POST /api/auth/bootstrap` | Public (One-time) | প্রথম ওয়ার্কস্পেস ও অ্যাডমিন তৈরি; এরপর `409` দিয়ে লক হয়। |
-| `POST /api/auth/register` | Public | রেজিস্টারকারী ইউজারের জন্য সম্পূর্ণ আলাদা ও প্রাইভেট ওয়ার্কস্পেস তৈরি (`role: admin`)। |
-| `POST /api/auth/login` | Public | ইমেইল + পাসওয়ার্ড (`scrypt`) যাচাই করে স্বল্পমেয়াদি Bearer টোকেন ও `HttpOnly` রিফ্রেশ কুকি ইস্যু। |
-| `POST /api/auth/refresh` & `/logout` | Cookie + CSRF Header | রিফ্রেশ কুকি থেকে নতুন টোকেন ইস্যু বা ক্লিয়ার (`X-Requested-With` ও `Origin` যাচাইসহ)। |
-| `POST /api/auth/change-password` | Bearer Auth | নিজস্ব বর্তমান পাসওয়ার্ড যাচাই করে নতুন পাসওয়ার্ড সেট। |
-| `GET/POST /api/users`, `/api/users/:id/*` | **Admin Only (Own Workspace)** | নিজ ওয়ার্কস্পেসে স্টাফ/অ্যাডমিন যোগ, পাসওয়ার্ড রিসেট ও রোল পরিবর্তন। |
-| `GET /api/dashboard` | Bearer Auth (Scoped) | নিজ ওয়ার্কস্পেসের আয়, আদায়, বকেয়া, ১৪ দিনের চার্ট ও লো-স্টক সামারি। |
-| `GET/POST/PATCH /api/products` & `adjust-stock` | Bearer Auth (Scoped) | নিজ ওয়ার্কস্পেসের প্রোডাক্ট CRUD ও অডিট কারণসহ স্টক আপডেট। |
-| `DELETE /api/products/:id` | **Admin Only (`403` for Staff)** | নিজ ওয়ার্কস্পেস থেকে অব্যবহৃত SKU মুছে ফেলা (`409` ইনভয়েস সুরক্ষাসহ)। |
-| `GET/POST /api/customers` & `payments` | Bearer Auth (Scoped) | নিজ ওয়ার্কস্পেসের ক্রেতা তালিকা এবং FIFO বকেয়া আদায়। |
-| `GET/POST /api/orders` & `/api/orders/:id` | Bearer Auth (Scoped) | অ্যাটমিক মাল্টি-আইটেম অর্ডার চেকআউট ও ইনভয়েস ডিটেইলস। |
-| `GET /api/audit-logs` & `/api/export/orders.csv` | Bearer Auth (Scoped) | নিজ ওয়ার্কস্পেসের অডিট লগ ও ফর্মুলা-সেফ CSV এক্সপোর্ট। |
+| `GET /` & `GET /api/health` | Public | Server status and the active database dialect (`postgres` / `sqlite`). |
+| `GET /api/auth/status` | Public | Checks whether the first admin bootstrap is still needed. |
+| `POST /api/auth/bootstrap` | Public (one-time) | Creates the first workspace and admin; locked afterwards with `409`. |
+| `POST /api/auth/register` | Public | Creates a completely separate private workspace for the registering user (`role: admin`). |
+| `POST /api/auth/login` | Public | Verifies email + password (`scrypt`) and issues a short-lived Bearer token and an `HttpOnly` refresh cookie. |
+| `POST /api/auth/refresh` & `/logout` | Cookie + CSRF header | Issues a new token from the refresh cookie, or clears it (with `X-Requested-With` and `Origin` checks). |
+| `POST /api/auth/change-password` | Bearer auth | Verifies the current password and sets a new one. |
+| `GET/POST /api/users`, `/api/users/:id/*` | **Admin only (own workspace)** | Add staff/admins, reset passwords and change roles inside your own workspace. |
+| `GET /api/dashboard` | Bearer auth (scoped) | Revenue, collections, dues, 14-day chart and low-stock summary for your own workspace. |
+| `GET/POST/PATCH /api/products` & `adjust-stock` | Bearer auth (scoped) | Product CRUD and stock updates with audit reasons in your own workspace. |
+| `DELETE /api/products/:id` | **Admin only (`403` for staff)** | Removes an unused SKU from your own workspace (`409` protects invoiced products). |
+| `GET/POST /api/customers` & `payments` | Bearer auth (scoped) | Customer list and FIFO due collection in your own workspace. |
+| `GET/POST /api/orders` & `/api/orders/:id` | Bearer auth (scoped) | Atomic multi-item order checkout and invoice details. |
+| `GET /api/audit-logs` & `/api/export/orders.csv` | Bearer auth (scoped) | Audit log and formula-safe CSV export for your own workspace. |
 
 ---
 
-## ৫. এন্ড-টু-এন্ড সিকিউরিটি ও অপারেশনাল ফ্লো
+## 5. End-to-End Security and Operational Flow
 
-1. **Workspace Isolation:** প্রতিটি টোকেনের ভেতরে `workspaceId` (`ws`) স্বাক্ষরিত থাকে; সার্ভারের প্রতিটি কুয়েরিতে `WHERE workspace_id = ?` থাকায় ক্রস-ইউজার ডেটা দেখা বা ID দিয়ে অনুমান করে পরিবর্তন (IDOR) সম্পূর্ণ অসম্ভব।
-2. **Refresh-Safe Auth + CSRF Guard:** অ্যাক্সেস টোকেন মেমোরিতে এবং রিফ্রেশ কুকি `HttpOnly` (`SameSite=None; Secure; Partitioned` over HTTPS) হিসেবে থাকে। কুকি রাউটে `X-Requested-With: XMLHttpRequest` ও `Origin` যাচাই বাধ্যতামূলক।
-3. **Production Clean Start (`SEED_DEMO_DATA`):** `NODE_ENV=production`-এ `SEED_DEMO_DATA=true` না দিলে কোনো ডেমো পণ্য/ক্রেতা সিড হয় না এবং `SIGTERM`/`SIGINT` পেলে ডাটাবেস কানেকশন নিরাপদে বন্ধ হয়।
+1. **Workspace isolation:** Every token carries a signed `workspaceId` (`ws`), and every server query includes `WHERE workspace_id = ?`. Viewing another user's data, or changing it by guessing IDs (IDOR), is therefore impossible.
+2. **Refresh-safe auth + CSRF guard:** The access token lives in memory, and the refresh cookie is `HttpOnly` (`SameSite=None; Secure; Partitioned` over HTTPS). Cookie routes require an `X-Requested-With: XMLHttpRequest` header and an `Origin` check.
+3. **Clean production start (`SEED_DEMO_DATA`):** With `NODE_ENV=production`, no demo products or customers are seeded unless `SEED_DEMO_DATA=true`. On `SIGTERM`/`SIGINT` the database connection is closed safely.
 
 ---
 
-## ৬. লোকাল রান ও ফ্রি ক্লাউড ডিপ্লয়মেন্ট (Koyeb / Render + Neon Postgres)
+## 6. Local Run and Free Cloud Deployment (Koyeb / Render + Neon Postgres)
 
-### লোকাল রান ও টেস্ট
+### Run and Test Locally
+
 ```bash
 npm install
 cp .env.example .env
-npm test        # Vitest ইন্টিগ্রেশন, আইসোলেশন ও সিকিউরিটি টেস্ট
+npm test        # Vitest integration, isolation and security tests
 npm run lint    # tsc --noEmit
 npm run dev     # http://localhost:8000
 ```
 
-### ফ্রি পার্সিস্ট্যান্ট ক্লাউড ডিপ্লয়মেন্ট (সার্ভার রিস্টার্টেও ডেটা থাকবে)
-1. **রিমোট PostgreSQL তৈরি:** [Neon.tech](https://neon.tech) বা Koyeb Postgres-এ একটি ফ্রি ডাটাবেজ খুলে `DATABASE_URL` কপি করুন।
-2. **ব্যাকএন্ড ডিপ্লয় (Render বা Koyeb):**
-   * এই `backend` ফোল্ডারটি একটি আলাদা GitHub রিপোজিটরিতে পুশ করুন।
-   * **Render:** `render.yaml` অথবা Node Web Service (`Build: npm install --omit=dev`, `Start: npm start`) ব্যবহার করুন।
-   * **Koyeb:** `Dockerfile` ব্যবহার করে ডিপ্লয় করুন (পোর্ট `8000`)।
-3. **Environment Variables সেট করুন:**
-   * `NODE_ENV` = `production`
-   * `DATABASE_URL` = আপনার Neon / Koyeb PostgreSQL কানেকশন URL
-   * `SESSION_SECRET` = কমপক্ষে ১৬ অক্ষরের র‍্যান্ডম গোপন স্ট্রিং
-   * `CORS_ORIGIN` = আপনার Vercel ফ্রন্টএন্ড URL (যেমন `https://ledgerops.vercel.app`)
-   * `SEED_DEMO_DATA` = `false`
+### Free Persistent Cloud Deployment (data survives server restarts)
+
+1. **Create a remote PostgreSQL database:** Open a free database on [Neon.tech](https://neon.tech) or Koyeb Postgres and copy the `DATABASE_URL`.
+2. **Deploy the backend (Render or Koyeb):**
+   - Push this `backend` folder to a separate GitHub repository.
+   - **Render:** Use `render.yaml`, or a Node Web Service (`Build: npm install --omit=dev`, `Start: npm start`).
+   - **Koyeb:** Deploy using the `Dockerfile` (port `8000`).
+3. **Set the environment variables:**
+   - `NODE_ENV` = `production`
+   - `DATABASE_URL` = your Neon / Koyeb PostgreSQL connection URL
+   - `SESSION_SECRET` = a random secret string of at least 16 characters
+   - `CORS_ORIGIN` = your Vercel frontend URL (for example `https://ledgerops.vercel.app`)
+   - `SEED_DEMO_DATA` = `false`
+4. **Verify the deployment:** Open `https://your-api.onrender.com/api/health` and confirm it reports the `postgres` dialect.
+5. **Add your live link:** Paste the deployed API URL into the **Live Demo** section at the top of this README.
 
 ---
 
-## ৭. বর্তমান সীমাবদ্ধতা ও ভবিষ্যৎ পরিকল্পনা (Limitations & Roadmap)
+## 7. Current Limitations and Roadmap
 
-### সীমাবদ্ধতা
-1. ইন-মেমোরি স্লাইডিং-উইন্ডো রেট লিমিটার সিঙ্গেল ইনস্ট্যান্সে চলে; মাল্টি-নোড ক্লাস্টারিংয়ের জন্য Redis-ভিত্তিক রেট লিমিটার প্রয়োজন।
-2. ফ্রি ক্লাউড সার্ভিস নিষ্ক্রিয় থাকলে স্লিপ মোডে যেতে পারে (প্রথম রিকোয়েস্টে ২–৫ সেকেন্ড সময় লাগতে পারে), তবে `DATABASE_URL` যুক্ত থাকায় কোনো ডেটা হারাবে না।
+### Limitations
 
-### ভবিষ্যৎ রোডম্যাপ
-* Redis ডিস্ট্রিবিউটেড রেট লিমিটিং ও টোকেন রিভোকেশন লিস্ট
-* ইমেইল ইনভাইট লিংক ও স্বয়ংক্রিয় পাসওয়ার্ড রিসেট ইমেইল
-* মাল্টি-ওয়্যারহাউস স্টক ট্র্যাকিং ও PDF ইনভয়েস এক্সপোর্ট
+1. The in-memory sliding-window rate limiter runs on a single instance. For multi-node clustering, a Redis-based rate limiter is needed.
+2. Free cloud services may go to sleep when idle (the first request can take 2-5 seconds), but no data is lost because `DATABASE_URL` is connected.
+
+### Future Roadmap
+
+- Redis distributed rate limiting and a token revocation list
+- Email invite links and automatic password reset emails
+- Multi-warehouse stock tracking and PDF invoice export
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
