@@ -35,7 +35,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 ---
 
-## 2. Packages and Modules Installed, and What Each One Is For
+#### 2. Packages and Modules Installed, and What Each One Is For
 
 | Package / Module | Version | Purpose |
 | :--- | :--- | :--- |
