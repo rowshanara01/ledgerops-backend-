@@ -49,7 +49,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 ---
 
-####3. Languages, Frameworks and Databases Used, and Why (Pros and Cons)
+####. Languages, Frameworks and Databases Used, and Why (Pros and Cons)
 
 #### 3.1 Programming Language: **TypeScript (Node.js v22)**
 
