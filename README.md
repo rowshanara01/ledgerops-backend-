@@ -51,7 +51,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 ####3. Languages, Frameworks and Databases Used, and Why (Pros and Cons)
 
-### 3.1 Programming Language: **TypeScript (Node.js v22)**
+#### 3.1 Programming Language: **TypeScript (Node.js v22)**
 
 - **Why it is used:** The shared `src/shared/schemas.ts` model keeps API input, output and the database service type-safe. In particular, `workspaceId` is a required parameter in every      service function, so a missed isolation check is caught at compile time.
 - **Pros:** Node.js 22 can run `.ts` natively, type safety reduces bugs, and the code is easier to maintain.
