@@ -70,7 +70,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
   1. With `DATABASE_URL` set, no data is lost on server restart or redeploy.
   2. `FOR UPDATE` in PostgreSQL and a `BEGIN IMMEDIATE` mutex in SQLite fully prevent concurrent overselling.
   3. `npm test` runs in memory in a few seconds with no separate database.
-- **Cons:** Because it uses a raw SQL adapter, code must stay compatible with both dialects (`?` vs `$1`, `RETURNING id`).
+- **** Cons:** Because it uses a raw SQL adapter, code must stay compatible with both dialects (`?` vs `$1`, `RETURNING id`).
 
 ---
 
