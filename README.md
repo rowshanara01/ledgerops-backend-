@@ -55,7 +55,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 - **** Why it is used:** The shared `src/shared/schemas.ts` model keeps API input, output and the database service type-safe. In particular, `workspaceId` is a required parameter in           service function, so a missed isolation check is caught at compile time.
 - **** Pros:** Node.js 22 can run `.ts` natively, type safety reduces bugs, and the code is easier to maintain.
-- **Cons:** To keep external JSON input safe, `Zod` runtime validation must be written in addition to compile-time types.
+- **** Cons:** To keep external JSON input safe, `Zod` runtime validation must be written in addition to compile-time types.
 
 ### 3.2 Backend Framework: **Express.js**
 
