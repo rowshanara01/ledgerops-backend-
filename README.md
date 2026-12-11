@@ -112,7 +112,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 1. **** Workspace isolation:** Every token carries a signed `workspaceId` (`ws`), and every server query includes `WHERE workspace_id = ?`. Viewing another user's data, or changing it by guessing IDs (IDOR), is therefore impossible.
 2. **** Refresh-safe auth + CSRF guard:** The access token lives in memory, and the refresh cookie is `HttpOnly` (`SameSite=None; Secure; Partitioned` over HTTPS). Cookie routes require an `X-Requested-With: XMLHttpRequest` header and an `Origin` check.
-3. **Clean production start (`SEED_DEMO_DATA`):** With `NODE_ENV=production`, no demo products or customers are seeded unless `SEED_DEMO_DATA=true`. On `SIGTERM`/`SIGINT` the database connection is closed safely.
+3. **** Clean production start (`SEED_DEMO_DATA`):** With `NODE_ENV=production`, no demo products or customers are seeded unless `SEED_DEMO_DATA=true`. On `SIGTERM`/`SIGINT` the database connection is closed safely.
 
 ---
 
