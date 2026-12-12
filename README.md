@@ -148,7 +148,7 @@ npm run dev     # http://localhost:8000
 
 #### 7. Current Limitations and Roadmap
 
-### Limitations
+#### Limitations
 
 1. The in-memory sliding-window rate limiter runs on a single instance. For multi-node clustering, a Redis-based rate limiter is needed.
 2. Free cloud services may go to sleep when idle (the first request can take 2-5 seconds), but no data is lost because `DATABASE_URL` is connected.
