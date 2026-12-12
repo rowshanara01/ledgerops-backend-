@@ -123,7 +123,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 ```bash
 npm install
 cp .env.example .env
-npm test        # Vitest integration, isolation and security tests
+npm test        #### Vitest integration, isolation and security tests
 npm run lint    # tsc --noEmit
 npm run dev     # http://localhost:8000
 ```
@@ -153,7 +153,7 @@ npm run dev     # http://localhost:8000
 1. The in-memory sliding-window rate limiter runs on a single instance. For multi-node clustering, a Redis-based rate limiter is needed.
 2. Free cloud services may go to sleep when idle (the first request can take 2-5 seconds), but no data is lost because `DATABASE_URL` is connected.
 
-####uture Roadmap
+#### future Roadmap
 
 - Redis distributed rate limiting and a token revocation list
 - Email invite links and automatic password reset emails
