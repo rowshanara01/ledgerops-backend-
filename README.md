@@ -146,7 +146,7 @@ npm run dev     # http://localhost:8000
 
 ---
 
-## 7. Current Limitations and Roadmap
+#### 7. Current Limitations and Roadmap
 
 ### Limitations
 
