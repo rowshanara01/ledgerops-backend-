@@ -124,7 +124,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 npm install
 cp .env.example .env
 npm test        #### Vitest integration, isolation and security tests
-npm run lint    # tsc --noEmit
+npm run lint    #### tsc --noEmit
 npm run dev     # http://localhost:8000
 ```
 
