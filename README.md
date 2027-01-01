@@ -103,7 +103,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 | **** `GET /api/dashboard` | Bearer auth (scoped) | Revenue, collections, dues, 14-day chart and low-stock summary for your own workspace. |
 | **** `GET/POST/PATCH /api/products` & `adjust-stock` | Bearer auth (scoped) | Product CRUD and stock updates with audit reasons in your own workspace. |
 | **** `DELETE /api/products/:id` | **Admin only (`403` for staff)** | Removes an unused SKU from your own workspace (`409` protects invoiced products). |
-| `GET/POST /api/customers` & `payments` | Bearer auth (scoped) | Customer list and FIFO due collection in your own workspace. |
+| **** `GET/POST /api/customers` & `payments` | Bearer auth (scoped) | Customer list and FIFO due collection in your own workspace. |
 | `GET/POST /api/orders` & `/api/orders/:id` | Bearer auth (scoped) | Atomic multi-item order checkout and invoice details. |
 | `GET /api/audit-logs` & `/api/export/orders.csv` | Bearer auth (scoped) | Audit log and formula-safe CSV export for your own workspace. |
 
