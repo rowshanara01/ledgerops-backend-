@@ -137,7 +137,7 @@ npm run dev     # http://localhost:8000
    - **** Render: **** Use `render.yaml`, or a Node Web Service (`Build: npm install --omit=dev`, `Start: npm start`). ****
    - **** Koyeb:** Deploy using the `Dockerfile` (port `8000`). ****
 3. **** Set the environment variables: ****
-   - **** `NODE_ENV` = `production`
+   - **** `NODE_ENV` = `production` ****
    - **** `DATABASE_URL` = your Neon / Koyeb PostgreSQL connection URL
    - **** `SESSION_SECRET` = a random secret string of at least 16 characters
    - **** `CORS_ORIGIN` = your Vercel frontend URL (for example `https://ledgerops.vercel.app`)
