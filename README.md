@@ -100,7 +100,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 | `POST /api/auth/refresh` & `/logout` | Cookie + CSRF header | Issues a new token from the refresh cookie, or clears it (with `X-Requested-With` and `Origin` checks). |
 | **** `POST /api/auth/change-password` | Bearer auth | Verifies the current password and sets a new one. |
 | **** `GET/POST /api/users`, `/api/users/:id/*` | **Admin only (own workspace)** | Add staff/admins, reset passwords and change roles inside your own workspace. |
-| `GET /api/dashboard` | Bearer auth (scoped) | Revenue, collections, dues, 14-day chart and low-stock summary for your own workspace. |
+| **** `GET /api/dashboard` | Bearer auth (scoped) | Revenue, collections, dues, 14-day chart and low-stock summary for your own workspace. |
 | `GET/POST/PATCH /api/products` & `adjust-stock` | Bearer auth (scoped) | Product CRUD and stock updates with audit reasons in your own workspace. |
 | `DELETE /api/products/:id` | **Admin only (`403` for staff)** | Removes an unused SKU from your own workspace (`409` protects invoiced products). |
 | `GET/POST /api/customers` & `payments` | Bearer auth (scoped) | Customer list and FIFO due collection in your own workspace. |
