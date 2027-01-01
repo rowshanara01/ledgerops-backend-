@@ -140,7 +140,7 @@ npm run dev     # http://localhost:8000
    - **** `NODE_ENV` = `production`
    - **** `DATABASE_URL` = your Neon / Koyeb PostgreSQL connection URL
    - **** `SESSION_SECRET` = a random secret string of at least 16 characters
-   - `CORS_ORIGIN` = your Vercel frontend URL (for example `https://ledgerops.vercel.app`)
+   - **** `CORS_ORIGIN` = your Vercel frontend URL (for example `https://ledgerops.vercel.app`)
    - **** `SEED_DEMO_DATA` = `false`
 4. **** erify the deployment:** Open `https://your-api.onrender.com/api/health` and confirm it reports the `postgres` dialect. ****
 5. **** Add your live link:** Paste the deployed API URL into the **Live Demo** section at the top of this README. ****
