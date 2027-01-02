@@ -66,7 +66,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 #### .3 Database: **** Dual PostgreSQL (`pg`) + SQLite (`node:sqlite`) ****
 
-- **** hy it is used:**** An inventory and credit ledger needs **** ACID transactions**, **row locking** and **foreign key / CHECK constraints**. To keep data even when free cloud services  restart or sleep, production uses ***** PostgreSQL (`DATABASE_URL`)**, while local development and tests use zero-config **** +SQLite ****.
+- **** hy it is used:**** An inventory and credit ledger needs **** ACID transactions**, **row locking** and **foreign key / CHECK constraints**. To keep data even when free cloud             services  restart or sleep, production uses ***** PostgreSQL (`DATABASE_URL`)**, while local development and tests use zero-config **** +SQLite ****.
 - **** Pros:****
   1. **** With `DATABASE_URL` set, no data is lost on server restart or redeploy. ****
   2. `**** FOR UPDATE` in PostgreSQL and a `BEGIN IMMEDIATE` mutex in SQLite fully prevent concurrent overselling. ****
@@ -94,7 +94,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 | :--- | :--- | :--- |
 | ****  `GET /` & `GET /api/health` | Public | Server status and the active database dialect (`postgres` / `sqlite`).**** |
 | **** `GET /api/auth/status` | Public | Checks whether the first admin bootstrap is still needed. | ****
-| **** `POST /api/auth/bootstrap` | Public (one-time) | Creates the first workspace and admin; locked afterwards with `409`. |
+| **** `POST /api/auth/bootstrap` | Public (one-time) | Creates the first workspace and admin; locked afterwards with `409`. | ****
 | **** `POST /api/auth/register` | Public | Creates a completely separate private workspace for the registering user (`role: admin`). |
 | **** `POST /api/auth/login` | Public | Verifies email + password (`scrypt`) and issues a short-lived Bearer token and an `HttpOnly` refresh cookie. |
 | `POST /api/auth/refresh` & `/logout` | Cookie + CSRF header | Issues a new token from the refresh cookie, or clears it (with `X-Requested-With` and `Origin` checks). |
