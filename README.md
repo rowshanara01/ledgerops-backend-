@@ -41,7 +41,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 | :--- | :--- | :--- |
 | ****`express` **** | `^4.21.2` | REST API routing, sliding-window rate limiter, CORS allow-list, cookie/CSRF middleware and a centralized error handler. | ****
 | ****`pg`**** | `^8.13.1` | Remote **** PostgreSQL**** connection pool in production (Neon / Koyeb Postgres / Render / Supabase), parameterized queries and `FOR UPDATE` transactions.| 
-| ****`zod` **** | `^4.6.7` | Runtime validation of every API request body and safe `400 VALIDATION_ERROR` responses. | ****
+| ****` zod` **** | `^4.6.7` | Runtime validation of every API request body and safe `400 VALIDATION_ERROR` responses. | ****
 | ****`dotenv`*
  **** | `^17.2.3` | Loads `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE` and `SEED_DEMO_DATA` from `.env`. | ****
 | **** `node:sqlite` (built-in) ****| Node 22+ | Local development and in-memory (`:memory:`) integration tests with no external server. | ****
@@ -93,7 +93,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 | Method and Route | Access Policy | Purpose |
 | :--- | :--- | :--- |
 | ****  `GET /` & `GET /api/health` | Public | Server status and the active database dialect (`postgres` / `sqlite`).**** |
-| **** `GET /api/auth/status` | Public | Checks whether the first admin bootstrap is still needed. |
+| **** `GET /api/auth/status` | Public | Checks whether the first admin bootstrap is still needed. | ****
 | **** `POST /api/auth/bootstrap` | Public (one-time) | Creates the first workspace and admin; locked afterwards with `409`. |
 | **** `POST /api/auth/register` | Public | Creates a completely separate private workspace for the registering user (`role: admin`). |
 | **** `POST /api/auth/login` | Public | Verifies email + password (`scrypt`) and issues a short-lived Bearer token and an `HttpOnly` refresh cookie. |
