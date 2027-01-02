@@ -79,7 +79,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 #### 4.1 Relational Database Schema (Multi-Workspace Scoped) ####
 
-- `workspaces` (`id`, `name`, `created_at`)
+-**** `workspaces` (`id`, `name`, `created_at`)
 - `users` (`id`, `workspace_id`, `name`, `email UNIQUE`, `password_hash`, `role` [`admin` | `staff`])
 - `products` (`id`, `workspace_id`, `sku`, `name`, `category`, `unit_price`, `cost_price`, `stock >= 0`, `reorder_level`, `UNIQUE(workspace_id, sku)`)
 - `customers` (`id`, `workspace_id`, `name`, `phone`, `company`, `credit_limit`, `total_due >= 0`, `total_spent`)
