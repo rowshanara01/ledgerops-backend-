@@ -39,14 +39,14 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 | Package / Module | Version | Purpose |
 | :--- | :--- | :--- |
-| ****`express`**** | `^4.21.2` | REST API routing, sliding-window rate limiter, CORS allow-list, cookie/CSRF middleware and a centralized error handler. | ****
+| ****`express` **** | `^4.21.2` | REST API routing, sliding-window rate limiter, CORS allow-list, cookie/CSRF middleware and a centralized error handler. | ****
 | ****`pg`**** | `^8.13.1` | Remote **** PostgreSQL**** connection pool in production (Neon / Koyeb Postgres / Render / Supabase), parameterized queries and `FOR UPDATE` transactions.| 
 | ****`zod` **** | `^4.6.7` | Runtime validation of every API request body and safe `400 VALIDATION_ERROR` responses. | ****
 | ****`dotenv`*
  **** | `^17.2.3` | Loads `PORT`, `DATABASE_URL`, `CORS_ORIGIN`, `SESSION_SECRET`, `ADMIN_PASSCODE` and `SEED_DEMO_DATA` from `.env`. | ****
-| ****`node:sqlite` (built-in) ****| Node 22+ | Local development and in-memory (`:memory:`) integration tests with no external server. | ****
-| ****`node:crypto` (built-in) **** | Node 22+ | 16-byte random salt + `scryptSync` password hashing, `timingSafeEqual`, and HMAC-SHA256 access/refresh token signing. | ****
-| ****`vitest`, `tsx`, `typescript`, `@types/ **** | Dev | Automated integration/security tests (`npm test`), the dev server (`tsx`) and strict type checking (`tsc --noEmit`). | ****
+| **** `node:sqlite` (built-in) ****| Node 22+ | Local development and in-memory (`:memory:`) integration tests with no external server. | ****
+| **** `node:crypto` (built-in) **** | Node 22+ | 16-byte random salt + `scryptSync` password hashing, `timingSafeEqual`, and HMAC-SHA256 access/refresh token signing. | ****
+| **** `vitest`, `tsx`, `typescript`, `@types/ **** | Dev | Automated integration/security tests (`npm test`), the dev server (`tsx`) and strict type checking (`tsc --noEmit`). | ****
 
 ---
 
@@ -92,7 +92,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 | Method and Route | Access Policy | Purpose |
 | :--- | :--- | :--- |
-| ****  `GET /` & `GET /api/health` | Public | Server status and the active database dialect (`postgres` / `sqlite`). |
+| ****  `GET /` & `GET /api/health` | Public | Server status and the active database dialect (`postgres` / `sqlite`).**** |
 | **** `GET /api/auth/status` | Public | Checks whether the first admin bootstrap is still needed. |
 | **** `POST /api/auth/bootstrap` | Public (one-time) | Creates the first workspace and admin; locked afterwards with `409`. |
 | **** `POST /api/auth/register` | Public | Creates a completely separate private workspace for the registering user (`role: admin`). |
@@ -113,7 +113,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 
 1. **** Workspace isolation:**** Every token carries a signed `workspaceId` (`ws`), and every server query includes `WHERE workspace_id = ?`. Viewing another user's data, or changing it by guessing IDs (IDOR), is therefore impossible. ****
 2. **** Refresh-safe auth + CSRF guard:** The access token lives in memory, and the refresh cookie is `HttpOnly` (`SameSite=None; Secure; Partitioned` over HTTPS). Cookie routes require an `X-Requested-With: XMLHttpRequest` header and an `Origin` check. ****
-3. **** Clean production start (`SEED_DEMO_DATA`):** With `NODE_ENV=production`, no demo products or customers are seeded unless `SEED_DEMO_DATA=true`. On `SIGTERM`/`SIGINT` the database connection is closed safely. ****
+3. **** Clean production start (`SEED_DEMO_DATA`):** With `NODE_ENV=production`, no demo products or customers are seeded unless `SEED_DEMO_DATA=true`. On `SIGTERM`/`SIGINT` the             database connection is closed safely. ****
 
 ---
 
@@ -131,19 +131,19 @@ npm run dev     # http://localhost:8000
 
 #### Free Persistent Cloud Deployment (data survives server restarts) ####
 
-1. **** Create a remote PostgreSQL database:** Open a free database on [Neon.tech](https://neon.tech) or Koyeb Postgres and copy the `DATABASE_URL`. ****
-2. **** Deploy the backend (Render or Koyeb): ****
+1.  **** Create a remote PostgreSQL database:** Open a free database on [Neon.tech](https://neon.tech) or Koyeb Postgres and copy the `DATABASE_URL`. ****
+2.  **** Deploy the backend (Render or Koyeb): ****
    - **** Push this `backend` folder to a separate GitHub repository. ****
    - **** Render: **** Use `render.yaml`, or a Node Web Service (`Build: npm install --omit=dev`, `Start: npm start`). ****
    - **** Koyeb:** Deploy using the `Dockerfile` (port `8000`). ****
-3. **** Set the environment variables: ****
+3.   **** Set the environment variables: ****
    - **** `NODE_ENV` = `production` ****
    - **** `DATABASE_URL` = your Neon / Koyeb PostgreSQL connection URL ****
    - **** `SESSION_SECRET` = a random secret string of at least 16 characters ****
    - **** `CORS_ORIGIN` = your Vercel frontend URL (for example `https://ledgerops.vercel.app`) ****
    - **** `SEED_DEMO_DATA` = `false` ****
-4. **** erify the deployment:** Open `https://your-api.onrender.com/api/health` and confirm it reports the `postgres` dialect. ****
-5. **** Add your live link:** Paste the deployed API URL into the **Live Demo** section at the top of this README. ****
+4.  **** erify the deployment:** Open `https://your-api.onrender.com/api/health` and confirm it reports the `postgres` dialect. ****
+5.  **** Add your live link:** Paste the deployed API URL into the **Live Demo** section at the top of this README. ****
 
 ---
 
