@@ -84,7 +84,7 @@ For small and medium businesses, wholesale shops and B2B distributors, inventory
 - **** `products` (`id`, `workspace_id`, `sku`, `name`, `category`, `unit_price`, `cost_price`, `stock >= 0`, `reorder_level`, `UNIQUE(workspace_id, sku)`)
 - **** `customers` (`id`, `workspace_id`, `name`, `phone`, `company`, `credit_limit`, `total_due >= 0`, `total_spent`)
 - **** `orders` (`id`, `workspace_id`, `invoice_number`, `customer_id`, `subtotal`, `discount_amount`, `total_amount`, `paid_amount`, `due_amount`, `payment_status`, `UNIQUE(workspace_id,         invoice_number)`)
-- `order_items` (`id`, `order_id`, `product_id`, `sku`, `product_name`, `quantity`, `unit_price`, `line_total`)
+- **** `order_items` (`id`, `order_id`, `product_id`, `sku`, `product_name`, `quantity`, `unit_price`, `line_total`)
 - `payments` (`id`, `workspace_id`, `customer_id`, `order_id`, `amount`, `payment_method`, `note`, `recorded_by`)
 - `audit_logs` (`id`, `workspace_id`, `actor`, `action`, `entity_type`, `entity_label`, `details`, `created_at`)
 
